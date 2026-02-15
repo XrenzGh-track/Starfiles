@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StarsFiles · VIP MENU</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a0c15;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(245, 176, 27, 0.1) 0%, transparent 35%),
+                radial-gradient(circle at 90% 80%, rgba(100, 150, 255, 0.1) 0%, transparent 40%),
+                linear-gradient(135deg, #0b0f1a 0%, #151e30 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        /* Grid overlay */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(245, 176, 27, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(245, 176, 27, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .vip-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        /* Main card */
+        .vip-card {
+            background: rgba(8, 12, 22, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(245, 176, 27, 0.3);
+            border-radius: 3.5rem;
+            box-shadow: 
+                0 40px 80px -20px #000000,
+                0 0 0 1px rgba(245, 176, 27, 0.2) inset,
+                0 0 40px rgba(245, 176, 27, 0.15);
+            padding: 2.5rem 2.5rem 3rem 2.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Decorative gold line */
+        .vip-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #f5b01b, #ffd966, #f5b01b, transparent);
+            box-shadow: 0 0 20px #f5b01b;
+        }
+
+        /* Header section */
+        .vip-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .vip-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 0.5rem 1.8rem 0.5rem 2rem;
+            border-radius: 60px;
+            border: 1px solid rgba(245, 176, 27, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .stars-text {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #d4e0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .vip-badge-large {
+            background: linear-gradient(145deg, #f5b01b, #ffd966);
+            padding: 0.4rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #0a0e1a;
+            border: 1px solid #ffe28a;
+            box-shadow: 0 0 25px #f5b01b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .date-badge {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #3f4d75;
+            border-radius: 40px;
+            padding: 0.5rem 1.5rem;
+            color: #aabff5;
+            font-weight: 500;
+            font-size: 0.9rem;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Main VIP title - just "VIP" besar */
+        .vip-main-title {
+            text-align: center;
+            margin: 1rem 0 3rem 0;
+            position: relative;
+        }
+
+        .vip-giant {
+            font-size: 8rem;
+            font-weight: 900;
+            background: linear-gradient(180deg, #ffffff 0%, #f5b01b 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+            text-shadow: 
+                0 0 40px rgba(245, 176, 27, 0.6),
+                0 20px 30px rgba(0, 0, 0, 0.6);
+            letter-spacing: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .vip-giant::before {
+            content: '✦';
+            position: absolute;
+            left: -40px;
+            top: 20px;
+            font-size: 3rem;
+            color: #f5b01b;
+            opacity: 0.7;
+            text-shadow: 0 0 20px gold;
+        }
+
+        .vip-giant::after {
+            content: '✦';
+            position: absolute;
+            right: -40px;
+            top: 20px;
+            font-size: 3rem;
+            color: #f5b01b;
+            opacity: 0.7;
+            text-shadow: 0 0 20px gold;
+        }
+
+        /* Grid menu 4 item - TANPA IKON */
+        .vip-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+            margin: 3rem 0 3.5rem 0;
+        }
+
+        .vip-menu-item {
+            background: rgba(15, 22, 40, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(245, 176, 27, 0.2);
+            border-radius: 2.5rem;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -15px #000000cc;
+        }
+
+        .vip-menu-item::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(145deg, #f5b01b, transparent 70%);
+            border-radius: 2.5rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: -1;
+        }
+
+        .vip-menu-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #f5b01b;
+            box-shadow: 0 20px 40px -10px #000000, 0 0 0 1px #f5b01b inset, 0 0 30px rgba(245, 176, 27, 0.4);
+            background: rgba(25, 35, 60, 0.9);
+        }
+
+        .vip-menu-item:hover::before {
+            opacity: 0.15;
+        }
+
+        .menu-text {
+            font-size: 2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ffffff, #f5d76e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px #00000080;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-desc {
+            color: #9eb2e6;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-top: 1px dashed rgba(245, 176, 27, 0.4);
+            padding-top: 0.8rem;
+            width: 100%;
+        }
+
+        /* Category chips / tags - tanpa ikon juga */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem 1.2rem;
+            margin: 2rem 0 2rem 0;
+            padding: 1rem 0;
+        }
+
+        .tag {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(245, 176, 27, 0.3);
+            border-radius: 40px;
+            padding: 0.5rem 1.5rem;
+            color: #d4dfff;
+            font-size: 0.9rem;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            transition: 0.2s;
+        }
+
+        .tag:hover {
+            background: rgba(245, 176, 27, 0.15);
+            border-color: #f5b01b;
+            color: #ffd966;
+            transform: translateY(-2px);
+        }
+
+        /* Bottom admin section */
+        .admin-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+            padding: 1.2rem 1.8rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 80px;
+            border: 1px solid rgba(245, 176, 27, 0.25);
+            backdrop-filter: blur(10px);
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .admin-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(145deg, #f5b01b, #ffd966);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #0a0e1a;
+            box-shadow: 0 0 20px #f5b01b;
+        }
+
+        .admin-detail {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .admin-label {
+            color: #98addb;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .admin-handle {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .admin-handle a {
+            color: #fad974;
+            text-decoration: none;
+            border-bottom: 1px dotted #f5b01b;
+        }
+
+        .admin-handle a:hover {
+            color: #ffe88c;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(20, 30, 50, 0.7);
+            border: 1px solid #f5b01b60;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            text-decoration: none;
+            color: #fad974;
+            transition: 0.2s;
+        }
+
+        .social-icon:hover {
+            background: #f5b01b;
+            color: #0b0f1a;
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 25px gold;
+        }
+
+        /* Footer */
+        .footer-note {
+            text-align: center;
+            color: #3e507c;
+            font-size: 0.75rem;
+            margin-top: 2rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 650px) {
+            .vip-grid {
+                grid-template-columns: 1fr;
+            }
+            .vip-giant {
+                font-size: 5rem;
+            }
+            .vip-giant::before, .vip-giant::after {
+                display: none;
+            }
+            .menu-text {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="vip-container">
+        <div class="vip-card">
+            <!-- Header -->
+            <div class="vip-header">
+                <div class="vip-logo">
+                    <span class="stars-text">StarsFiles</span>
+                    <span class="vip-badge-large">VIP</span>
+                </div>
+                <div class="date-badge">
+                    PREMIUM ACCESS
+                </div>
+            </div>
+
+            <!-- Main VIP title (besar) -->
+            <div class="vip-main-title">
+                <div class="vip-giant">VIP</div>
+            </div>
+
+            <!-- 4 Menu VIP sesuai gambar - TANPA IKON, dengan LINK EKSTERNAL -->
+            <div class="vip-grid">
+                <!-- 1. CONFIG VIP - ganti link dengan tujuan sebenarnya -->
+                <a href="https://t.me/xonecyp" target="_blank" rel="noopener" class="vip-menu-item">
+                    <div class="menu-text">CONFIG VIP</div>
+                    <div class="menu-desc">premium configs</div>
+                </a>
+
+                <!-- 2. FILE AIMLOCK VIP -->
+                <a href="https://t.me/xonecyp" target="_blank" rel="noopener" class="vip-menu-item">
+                    <div class="menu-text">FILE AIMLOCK VIP</div>
+                    <div class="menu-desc">aimbot · scripts</div>
+                </a>
+
+                <!-- 3. HOLOGRAM VIP -->
+                <a href="https://t.me/xonecyp" target="_blank" rel="noopener" class="vip-menu-item">
+                    <div class="menu-text">HOLOGRAM VIP</div>
+                    <div class="menu-desc">hologram · 3d</div>
+                </a>
+
+                <!-- 4. CAPCUT PRO -->
+                <a href="https://t.me/xonecyp" target="_blank" rel="noopener" class="vip-menu-item">
+                    <div class="menu-text">CAPCUT PRO</div>
+                    <div class="menu-desc">video editing</div>
+                </a>
+            </div>
+
+            <!-- Tags line (optional, tanpa ikon) -->
+            <div class="tags-container">
+                <span class="tag">aimlock v1.7</span>
+                <span class="tag">config pro</span>
+                <span class="tag">hologram pack</span>
+                <span class="tag">capcut template</span>
+            </div>
+
+            <!-- Admin & Social Media -->
+            <div class="admin-section">
+                <div class="admin-info">
+                    <div class="admin-avatar">⚡</div>
+                    <div class="admin-detail">
+                        <span class="admin-label">VIP ADMIN</span>
+                        <span class="admin-handle"><a href="https://t.me/xonecyp" target="_blank" rel="noopener">t.me/xonecyp</a></span>
+                    </div>
+                </div>
+                <div class="social-icons">
+                    <a href="https://t.me/xonecyp" target="_blank" class="social-icon" title="Telegram">📱</a>
+                    <a href="#" class="social-icon" title="Twitter">🐦</a>
+                    <a href="#" class="social-icon" title="Instagram">📷</a>
+                    <a href="#" class="social-icon" title="Discord">💬</a>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer-note">
+                StarsFiles Apps VIP · exclusive access · © 2026
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Small effect
+        console.log('VIP Menu Loaded - No Icons');
+    </script>
+</body>
+</html>
